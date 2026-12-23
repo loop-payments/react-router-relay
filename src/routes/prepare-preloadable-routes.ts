@@ -29,11 +29,7 @@ export function preparePreloadableRoutes<PreloaderContext>(
       const { entryPoint, ...rest } = route;
       newRoute = {
         ...rest,
-        ...createEntryPointRoute(
-          entryPoint,
-          environmentProvider,
-          preloaderContextProvider,
-        ),
+        ...createEntryPointRoute(entryPoint, environmentProvider, preloaderContextProvider),
       };
     } else {
       newRoute = route;

@@ -1,9 +1,4 @@
-import {
-  type MouseEvent,
-  type FocusEvent,
-  useCallback,
-  useEffect,
-} from "react";
+import { type MouseEvent, type FocusEvent, useCallback, useEffect } from "react";
 import { Link as RouterLink, type LinkProps } from "react-router-dom";
 import { useLinkResourceLoadHandler } from "./useLinkResourceLoadHandler.ts";
 import { useLinkDataLoadHandler } from "./useLinkDataLoadHandler.ts";
@@ -16,12 +11,7 @@ type Props = LinkProps;
  * This will load the target JSResources on hover or focus, and will trigger
  * the loader, which will start requesting graphql data, on mouse down.
  */
-export default function Link({
-  onMouseEnter,
-  onFocus,
-  onMouseDown,
-  ...props
-}: Props) {
+export default function Link({ onMouseEnter, onFocus, onMouseDown, ...props }: Props) {
   const fetchEntryPoint = useLinkEntryPointLoadHandler();
   const fetchResources = useLinkResourceLoadHandler();
   const fetchData = useLinkDataLoadHandler(props.to);

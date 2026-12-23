@@ -1,16 +1,9 @@
 import { type ComponentType, useEffect } from "react";
-import type {
-  EntryPoint,
-  EntryPointProps,
-  JSResourceReference,
-} from "react-relay";
+import type { EntryPoint, EntryPointProps, JSResourceReference } from "react-relay";
 import { useLoaderData } from "react-router-dom";
 import type { OperationType } from "relay-runtime";
 
-import type {
-  BaseEntryPointComponent,
-  SimpleEntryPoint,
-} from "./entry-point.types.ts";
+import type { BaseEntryPointComponent, SimpleEntryPoint } from "./entry-point.types.ts";
 import { InternalPreload } from "./internal-preload-symbol.ts";
 
 const preloadsToDispose = new Set();
@@ -76,9 +69,7 @@ export default function EntryPointRoute(
     return <Component {...data} />;
   };
   Hoc.displayName = `EntryPointRoute(${
-    "load" in entryPoint
-      ? entryPoint.getModuleId()
-      : entryPoint.root.getModuleId()
+    "load" in entryPoint ? entryPoint.getModuleId() : entryPoint.root.getModuleId()
   })`;
 
   // This would be much better if it injected a modulepreload link. Unfortunately
