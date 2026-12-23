@@ -27,13 +27,6 @@ export function useLinkDataLoadHandler(to: To): () => void {
       window.location.origin,
     );
     const request = new Request(url);
-    // Same format as the `pattern` react-router passes to loaders.
-    const pattern =
-      matches
-        .map(({ route }) => route.path)
-        .filter(Boolean)
-        .join("/")
-        .replace(/\/{2,}/g, "/") || "/";
     for (const match of matches) {
       const { loader } = match.route;
       if (typeof loader !== "function") {
@@ -44,8 +37,6 @@ export function useLinkDataLoadHandler(to: To): () => void {
         loader?.({
           params: match.params,
           request,
-          url,
-          pattern,
           context: undefined,
         });
       } catch (e: unknown) {
