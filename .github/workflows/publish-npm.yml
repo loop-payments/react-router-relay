@@ -10,7 +10,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           package-manager-cache: false
-          node-version: 24
+          node-version: 26
           registry-url: "https://registry.npmjs.org"
           scope: "@loop-payments"
       - uses: pnpm/action-setup@v6
