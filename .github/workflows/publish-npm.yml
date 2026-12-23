@@ -13,11 +13,11 @@ jobs:
           node-version: 24
           registry-url: "https://registry.npmjs.org"
           scope: "@loop-payments"
-      - run: corepack enable
-      - run: yarn install --immutable
+      - uses: pnpm/action-setup@v6
+      - run: pnpm install --frozen-lockfile
       - name: Build
-        run: yarn build
+        run: pnpm build
       - name: Publish
-        run: yarn npm publish
+        run: pnpm publish --no-git-checks
         env:
-          YARN_NPM_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

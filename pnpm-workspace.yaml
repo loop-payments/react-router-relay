@@ -1,0 +1,4 @@
+autoInstallPeers: false
+
+publicHoistPattern:
+  - "@types/*"
