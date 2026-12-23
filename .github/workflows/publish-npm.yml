@@ -22,4 +22,4 @@ jobs:
         run: pnpm build
       # Publishes with npm trusted publishing (OIDC), so no token is needed.
       - name: Publish
-        run: npm publish
+        run: pnpm publish --no-git-checks
