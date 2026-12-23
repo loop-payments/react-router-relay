@@ -1,13 +1,5 @@
-import type {
-  EntryPoint,
-  EntryPointComponent,
-  EntryPointProps,
-} from "react-relay";
-import type {
-  LoaderFunctionArgs,
-  Params,
-  ShouldRevalidateFunction,
-} from "react-router-dom";
+import type { EntryPoint, EntryPointComponent, EntryPointProps } from "react-relay";
+import type { LoaderFunctionArgs, Params, ShouldRevalidateFunction } from "react-router-dom";
 import type { OperationType } from "relay-runtime";
 
 export type BaseEntryPointComponent = EntryPointComponent<
@@ -15,11 +7,16 @@ export type BaseEntryPointComponent = EntryPointComponent<
   Record<string, EntryPoint<any, any> | undefined>
 >;
 
-export interface EntryPointParams<PreloaderContext> extends LoaderFunctionArgs {
+// react-relay constrains entry point params to `Record<string, unknown>`, which
+// interfaces don't satisfy because they lack an implicit index signature. Using
+// a type alias, and re-mapping the `LoaderFunctionArgs` interface, satisfies it.
+export type EntryPointParams<PreloaderContext> = {
+  [K in keyof LoaderFunctionArgs]: LoaderFunctionArgs[K];
+} & {
   request: Request;
   params: Params;
   preloaderContext: PreloaderContext;
-}
+};
 
 export interface SimpleEntryPoint<
   Component = BaseEntryPointComponent,
@@ -36,12 +33,7 @@ export interface SimpleEntryPoint<
 export type SimpleEntryPointProps<
   Queries extends Record<string, OperationType>,
   ExtraProps = Record<string, never>,
-> = EntryPointProps<
-  Queries,
-  Record<string, EntryPoint<any, any> | undefined>,
-  any,
-  ExtraProps
->;
+> = EntryPointProps<Queries, Record<string, EntryPoint<any, any> | undefined>, any, ExtraProps>;
 
 export interface PreloaderContextProvider<T> {
   getPreloaderContext(): T;

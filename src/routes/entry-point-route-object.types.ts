@@ -17,19 +17,17 @@ type BadEntryPointType = {
   readonly shouldRevalidate?: ShouldRevalidateFunction;
 };
 
-export interface EntryPointIndexRouteObject
-  extends Omit<
-    IndexRouteObject,
-    "loader" | "action" | "element" | "Component" | "lazy"
-  > {
+export interface EntryPointIndexRouteObject extends Omit<
+  IndexRouteObject,
+  "loader" | "action" | "element" | "Component" | "lazy"
+> {
   entryPoint: BadEntryPointType | JSResourceReference<BadEntryPointType>;
 }
 
-export interface EntryPointNonIndexRouteObject
-  extends Omit<
-    NonIndexRouteObject,
-    "loader" | "action" | "element" | "Component" | "lazy"
-  > {
+export interface EntryPointNonIndexRouteObject extends Omit<
+  NonIndexRouteObject,
+  "loader" | "action" | "element" | "Component" | "lazy"
+> {
   entryPoint: BadEntryPointType | JSResourceReference<BadEntryPointType>;
   children?: Array<EntryPointRouteObject>;
 }

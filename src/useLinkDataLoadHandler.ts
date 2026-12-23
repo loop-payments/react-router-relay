@@ -1,10 +1,5 @@
 import { useContext, useCallback } from "react";
-import {
-  type To,
-  UNSAFE_DataRouterContext,
-  matchRoutes,
-  useResolvedPath,
-} from "react-router-dom";
+import { type To, UNSAFE_DataRouterContext, matchRoutes, useResolvedPath } from "react-router-dom";
 
 /**
  * Returns a handler for triggering data loading for a target. This is used
@@ -22,10 +17,7 @@ export function useLinkDataLoadHandler(to: To): () => void {
       return;
     }
 
-    const url = new URL(
-      resolvedPath.pathname + resolvedPath.search,
-      window.location.origin,
-    );
+    const url = new URL(resolvedPath.pathname + resolvedPath.search, window.location.origin);
     const request = new Request(url);
     // Same format as the `pattern` react-router passes to loaders.
     const pattern =

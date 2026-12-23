@@ -42,8 +42,7 @@ export function createEntryPointRoute<
   contextProvider?: PreloaderContextProvider<PreloaderContext>,
 ): EntryPointRouteProperties {
   async function loader(args: LoaderFunctionArgs): Promise<any> {
-    const loadedEntryPoint =
-      "load" in entryPoint ? await entryPoint.load() : entryPoint;
+    const loadedEntryPoint = "load" in entryPoint ? await entryPoint.load() : entryPoint;
     const { queries: queryArgs, ...props } = loadedEntryPoint.getPreloadProps({
       ...args,
       preloaderContext: contextProvider?.getPreloaderContext() as any,
@@ -52,19 +51,13 @@ export function createEntryPointRoute<
     if (queryArgs) {
       queries = Object.fromEntries(
         Object.entries(queryArgs).map(
-          ([
-            key,
-            { parameters, variables, options, environmentProviderOptions },
-          ]: [
+          ([key, { parameters, variables, options, environmentProviderOptions }]: [
             string,
             {
               parameters: GraphQLTaggedNode | PreloadableConcreteRequest<any>;
               variables: any;
               options: PreloadOptions | null | undefined;
-              environmentProviderOptions:
-                | EnvironmentProviderOptions
-                | null
-                | undefined;
+              environmentProviderOptions: EnvironmentProviderOptions | null | undefined;
             },
           ]) => [
             key,
@@ -92,8 +85,7 @@ export function createEntryPointRoute<
   // Entrypoints that are JSResourceReferences cannot have a handle or
   // shouldRevalidate.
   const handle = "load" in entryPoint ? undefined : entryPoint.handle;
-  const shouldRevalidate =
-    "load" in entryPoint ? undefined : entryPoint.shouldRevalidate;
+  const shouldRevalidate = "load" in entryPoint ? undefined : entryPoint.shouldRevalidate;
 
   return {
     loader,

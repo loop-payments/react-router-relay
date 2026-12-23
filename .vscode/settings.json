@@ -1,5 +1,5 @@
 {
-    "prettier.useTabs": false,
-    "editor.tabSize": 2,
-    "editor.formatOnSave": true
+  "editor.defaultFormatter": "oxc.oxc-vscode",
+  "editor.tabSize": 2,
+  "editor.formatOnSave": true
 }
